@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d6b3b">
+<title>Lineman Strength Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Graduate&family=Inter:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday, a teen athlete's training card
+   IDEA a football field: 36 weeks are the yard lines to the August goal
+   PICTURE turf band with week markers + the three lifts drawn as drives toward goal
+   COLOUR turf green ground band, chalk white, pylon orange accent, ink near-black
+   TYPE Graduate (varsity lettering) + Inter
+   LAYOUT field band full width on top; below: maxes, week picker, day tabs, workout list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1410);--ink:light-dark(#111714,#eef3ef);--mute:light-dark(#56615a,#9fb0a5);--turf:#1d6b3b;--turf2:#18592f;--chalk:#f4f7f2;--pyl:#ff6a13;--line:light-dark(#dfe6e1,#24332a);--card:light-dark(#f4f7f5,#121d17);--warn:light-dark(#fff3e8,#2a1a0e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.field{background:repeating-linear-gradient(90deg,var(--turf) 0 60px,var(--turf2) 60px 120px);color:var(--chalk);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem)}
+h1{font:400 clamp(32px,6vw,52px)/1.05 Graduate,Georgia,serif;letter-spacing:-.01em;margin:0 0 6px}
+.sub{margin:0 0 18px;opacity:.9;max-width:62ch}
+.yards{display:grid;grid-template-columns:repeat(36,minmax(0,1fr));gap:2px;align-items:end;height:54px;margin-bottom:6px}
+.yards i{display:block;background:rgba(244,247,242,.35);height:60%;border-radius:2px}
+.yards i.done{background:var(--chalk)}
+.yards i.now{background:var(--pyl);height:100%}
+.yards i.test{height:85%}
+.ylab{display:flex;justify-content:space-between;font-size:13px;opacity:.9}
+.lifts{display:grid;gap:10px;margin-top:18px}
+.lift{display:grid;grid-template-columns:6.5em minmax(0,1fr) auto;gap:10px;align-items:center}
+.lift b{font-family:Graduate,Georgia,serif;font-weight:400}
+.track{position:relative;height:22px;background:rgba(0,0,0,.25);border-radius:11px;overflow:hidden}
+.track .cur{position:absolute;inset:0 auto 0 0;background:var(--chalk)}
+.track .proj{position:absolute;inset:0 auto 0 0;background:rgba(244,247,242,.45)}
+.track .goal{position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--pyl)}
+.lift small{white-space:nowrap;font-size:13px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid2{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.maxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+input[type=number]{width:100%;font:16px Inter,sans-serif;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--turf)}
+.weekbar{display:flex;align-items:center;gap:10px;margin:22px 0 12px}
+.weekbar button,.tabs button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.weekbar h2{flex:1;margin:0;font:400 clamp(22px,4vw,30px)/1.1 Graduate,Georgia,serif;text-align:center}
+.weekbar p{margin:0}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--turf);border-color:var(--turf);color:#fff}
+.dayhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;margin:6px 0 10px}
+.dayhead h3{margin:0;font-size:20px}
+.tag{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--pyl);color:#fff;white-space:nowrap}
+.ex{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.ex input{width:24px;height:24px;margin-top:3px;accent-color:var(--turf)}
+.ex h4{margin:0;font-size:17px}
+.ex p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.ex .load{font-weight:800;font-size:17px;text-align:right;white-space:nowrap}
+.ex .load span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ex a{font-size:14px;font-weight:600;color:var(--turf);text-decoration:none}
+:root[data-theme=dark] .ex a{color:#6fd39a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ex a{color:#6fd39a}}
+.ex.done h4{text-decoration:line-through;opacity:.6}
+.note{background:var(--warn);border-left:4px solid var(--pyl);padding:12px 14px;border-radius:8px;font-size:15px;margin:10px 0}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.rules div{padding:10px;border-radius:10px;font-size:14px;color:#fff}
+.small{font-size:13px;color:var(--mute)}
+h2.sec{font:400 26px/1.1 Graduate,Georgia,serif;margin:0 0 10px}
+</style>
+</head>
+<body>
+
+<section class="band field">
+ <div class="wrap">
+  <h1>Road to August</h1>
+  <p class="sub">36 weeks of lineman strength, Mon / Wed / Thu, 45 minutes each. Upper body leads, knees stay protected.</p>
+  <div class="yards" id="yards"></div>
+  <div class="ylab"><span>Dec 7</span><span id="nowlab"></span><span>Aug test week</span></div>
+  <div class="lifts" id="lifts"></div>
+  <p class="small" style="color:var(--chalk);opacity:.85;margin:10px 0 0">White = current max · light = where steady training projects by August · orange line = goal</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <div class="grid2">
+   <div class="panel">
+    <h2 class="sec">His current maxes</h2>
+    <div class="maxes">
+     <div><label for="mb">Bench</label><input id="mb" type="number" inputmode="numeric" step="5"></div>
+     <div><label for="ms">Squat</label><input id="ms" type="number" inputmode="numeric" step="5"></div>
+     <div><label for="mc">Power clean</label><input id="mc" type="number" inputmode="numeric" step="5"></div>
+    </div>
+    <p class="small">Example numbers are filled in. Replace them with a real 1-rep max (or best 3-rep × 1.1). Every weight below updates.</p>
+    <label class="chk"><input type="checkbox" id="clr"> <span><b>Knees cleared for heavy squats.</b> Only tick this after his doctor or physical therapist says OK and he has had 2+ pain-free weeks.</span></label>
+   </div>
+   <div class="panel">
+    <h2 class="sec">Knee rules</h2>
+    <p style="margin:0">He has <b>Osgood-Schlatter disease</b>: the tendon below the kneecap pulls on a growth plate that's still developing. It usually settles once he's done growing. Quad-heavy, deep-bend and jumping work aggravates it most.</p>
+    <div class="rules">
+     <div style="background:#1d6b3b"><b>0–2 / 10</b><br>Keep going</div>
+     <div style="background:#c77a00"><b>3–5 / 10</b><br>Go lighter, cut range</div>
+     <div style="background:#b3261e"><b>6+ / 10</b><br>Stop leg work today</div>
+    </div>
+    <p class="small" style="margin-top:8px">No jumping, sprints or deep knee bends while it flares. Ice 15 min after leg day. If knees feel worse the next morning, drop a level.</p>
+   </div>
+  </div>
+
+  <div class="weekbar">
+   <button id="prev" aria-label="Previous week">‹</button>
+   <div style="flex:1;text-align:center"><h2 id="wtitle"></h2><p class="small" id="wsub"></p></div>
+   <button id="next" aria-label="Next week">›</button>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div id="day"></div>
+  <p class="small" style="margin-top:18px">Weights are rounded to 5 lb. Every 4th week is a lighter recovery week on purpose. Tap "Watch form" for demo videos.</p>
+ </div>
+</section>
+
+<script>
+{
+const START=new Date(2026,11,7);
+const DAYS=['Monday','Wednesday','Thursday'];
+const GOAL={bench:295,squat:395,clean:235};
+const STEP={bench:10,squat:10,clean:5};
+const WAVE=[[5,5,.70,'Volume'],[4,4,.775,'Build'],[3,3,.85,'Strength'],[3,5,.60,'Recovery']];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let M=ls.get('lm_max',{bench:185,squat:225,clean:135});
+let cleared=ls.get('lm_clr',false);
+let done=ls.get('lm_done',{});
+const todayWk=Math.min(36,Math.max(1,Math.floor((new Date()-START)/(7*864e5))+1));
+let W=todayWk,D=0;
+const r5=x=>Math.round(x/5)*5;
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' proper form');
+function tm(l,w){const b=Math.floor((w-1)/4);let s=STEP[l];if(l==='squat'&&!cleared)s=0;return M[l]*.9+s*b}
+function proj(l){return r5(tm(l,33)/.9)}
+function wdate(w){const d=new Date(START);d.setDate(d.getDate()+(w-1)*7);return d.toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function main(l,w,extra){const[s,r,p,n]=WAVE[(w-1)%4];return{sets:s+'×'+r+(p===.85?'+':''),load:r5(tm(l,w)*p),n}}
+function plan(d,w){
+ const wk=(w-1)%4,test=w===12||w===24||w===36;
+ if(d===0){
+  const m=main('bench',w);
+  return{t:'Heavy Upper',tag:'Dad spots today',x:[
+   ['Warm-up: bike + band pull-aparts','5 min','','light bike, 2×15 pull-aparts','band pull apart'],
+   [test?'Bench press: work up to a new max':'Bench press',test?'singles':m.sets,test?'test':m.load,test?'Build in 5-10 lb jumps, Dad spots every rep':(wk===2?'Last set: as many clean reps as possible. Feet planted, bar to mid-chest.':'Feet planted, shoulder blades pinched, bar to mid-chest'),'bench press'],
+   ['Incline dumbbell press','3×8',r5(M.bench*.25)+' ea','Bench at 30°, control down','incline dumbbell press'],
+   ['Barbell row','4×8',r5(M.bench*.55),'Flat back, pull to belly button','barbell bent over row'],
+   ['Standing overhead press','3×6',r5(M.bench*.45),'Squeeze glutes, press straight up','standing barbell overhead press'],
+   ['Face pulls','3×15','light','Protects shoulders for blocking','cable face pull'],
+   ['Plank','3×40s','','Straight line head to heels','plank']]};
+ }
+ if(d===1){
+  const c=main('clean',w);
+  const sq=cleared?main('squat',w):{sets:'3×8',load:r5(Math.min(tm('squat',w)*.5,M.squat*.5))};
+  return{t:'Legs (knee-safe) + Power',tag:'Pain rule applies',x:[
+   ['Warm-up: easy bike','5 min','','Low resistance, knees warm before anything','stationary bike warm up'],
+   ['Spanish squat hold','4×45s','band','Pain-relief hold for the tendon, sit back to a comfy depth','spanish squat patellar tendon'],
+   [cleared?'Back squat':'Box squat (to a parallel box)',sq.sets,sq.load,cleared?'Only if 0-2/10 pain. Stop a set if it hurts.':'Sit back onto the box, shins vertical. Skip if pain is 3+','box squat'],
+   ['Hang power clean (from above knee)',c.sets.replace(/×\d/,'×3'),c.load,'Starts above the knee so less knee bend. Fast elbows.','hang power clean above knee'],
+   ['Romanian deadlift','3×8',r5(M.squat*.45),'Hips back, soft knees, feel hamstrings','romanian deadlift'],
+   ['Hip thrust','3×12',r5(M.squat*.4),'Chin tucked, squeeze at top','barbell hip thrust'],
+   ['Bike intervals','8 min','','20s hard / 40s easy. No running or jumping.','stationary bike interval']]};
+ }
+ const v=r5(tm('bench',w)*(wk===3?.55:.65));
+ return{t:'Upper Volume + Lineman Power',tag:'Can go solo',x:[
+  ['Warm-up: bike + push-ups','5 min','','2×10 push-ups','push up form'],
+  ['Bench press (speed sets)','4×8',v,'Lighter on purpose. Push the bar fast every rep.','bench press'],
+  ['Lat pulldown or pull-ups','4×10','','Pull to upper chest','lat pulldown'],
+  ['Landmine press (lineman punch)','3×8 ea','bar + 25','Drive from the hips like a punch off the line','landmine press'],
+  ['Dumbbell shoulder press','3×10',r5(M.bench*.17)+' ea','Seated, no back arch','seated dumbbell shoulder press'],
+  ['Med ball chest pass','3×6','10–12 lb','Explode against a wall from a stance','medicine ball chest pass'],
+  ['Farmer carry + shrugs','3 rounds','heavy DBs','40 yd walk, then 12 shrugs','farmer carry']]};
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hero(){
+ document.getElementById('yards').innerHTML=Array.from({length:36},(_,i)=>{const w=i+1;return`<i class="${w<todayWk?'done':''} ${w===todayWk?'now':''} ${w%12===0?'test':''}" title="Week ${w}"></i>`}).join('');
+ document.getElementById('nowlab').textContent='Now: week '+todayWk;
+ const top=Math.max(...Object.keys(GOAL).map(k=>Math.max(GOAL[k],proj(k))))*1.0;
+ document.getElementById('lifts').innerHTML=[['bench','Bench'],['squat','Squat'],['clean','Clean']].map(([k,n])=>{
+  const sc=v=>Math.min(100,v/GOAL[k]*100);
+  return`<div class="lift"><b>${n}</b><div class="track"><div class="proj" style="width:${sc(proj(k))}%"></div><div class="cur" style="width:${sc(M[k])}%"></div><div class="goal"></div></div><small>${M[k]} → ~${proj(k)} / ${GOAL[k]}</small></div>`}).join('');
+}
+function render(){
+ const wk=(W-1)%4;
+ document.getElementById('wtitle').textContent='Week '+W;
+ document.getElementById('wsub').textContent='Starts '+wdate(W)+' · '+WAVE[wk][3]+' week';
+ document.getElementById('tabs').innerHTML=DAYS.map((d,i)=>`<button aria-pressed="${i===D}" data-d="${i}">${d.slice(0,3)}</button>`).join('');
+ const p=plan(D,W);
+ let notes='';
+ if(W===12||W===24)notes+=`<div class="note"><b>Retest week.</b> Monday: test bench with Dad. Then update the maxes above so the next 12 weeks use the new numbers.</div>`;
+ if(W===36)notes+=`<div class="note"><b>Goal test week.</b> Fresh and rested. Test bench Monday, clean Wednesday. Test squat only if his knees are cleared.</div>`;
+ if(D===1&&!cleared)notes+=`<div class="note">Squats stay light until his knees are cleared. The squat goal is the one to wait on; forcing it risks a season-long knee problem.</div>`;
+ document.getElementById('day').innerHTML=notes+`<div class="dayhead"><h3>${DAYS[D]}: ${p.t}</h3><span class="tag">${p.tag}</span></div>`+p.x.map((e,i)=>{
+  const k=`${W}-${D}-${i}`,on=!!done[k];
+  return`<div class="ex ${on?'done':''}"><input type="checkbox" data-k="${k}" ${on?'checked':''} aria-label="Done"><div><h4>${esc(e[0])}</h4><p>${esc(e[3])}</p><a href="${yt(e[4])}" target="_blank" rel="noopener">▶ Watch form</a></div><div class="load">${esc(e[1])}<span>${e[2]===''?'':esc(e[2])+(typeof e[2]==='number'?' lb':'')}</span></div></div>`}).join('');
+}
+function bindInputs(){
+ [['mb','bench'],['ms','squat'],['mc','clean']].forEach(([id,k])=>{const el=document.getElementById(id);el.value=M[k];el.addEventListener('input',()=>{const v=+el.value;if(v>0){M[k]=v;ls.set('lm_max',M);hero();render()}})});
+ const c=document.getElementById('clr');c.checked=cleared;c.addEventListener('change',()=>{cleared=c.checked;ls.set('lm_clr',cleared);hero();render()});
+}
+document.getElementById('prev').onclick=()=>{if(W>1){W--;render()}};
+document.getElementById('next').onclick=()=>{if(W<36){W++;render()}};
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){D=+b.dataset.d;render()}});
+document.getElementById('day').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)done[k]=1;else delete done[k];ls.set('lm_done',done);e.target.closest('.ex').classList.toggle('done',e.target.checked)});
+const dow=new Date().getDay();D=dow<=1?0:dow<=3?1:dow===4?2:0;
+bindInputs();hero();render();
+}
+</script>
+</body>
+</html>
